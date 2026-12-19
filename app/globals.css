@@ -18,8 +18,9 @@ body {
 }
 
 nav img { width: 1.5rem; }
+.search img { width: 1.25rem; }
 
-header, nav {
+header, nav, .search {
   display: flex;
   align-items: center;
   gap: var(--gap);
@@ -50,6 +51,19 @@ header {
 nav { font-size: 0.9rem; font-weight: 600; }
 button { cursor: pointer; }
 nav :is(a,button):hover { color: #111; }
+.search {
+  gap: 0.5rem;
+  width: 8.8125rem;
+  height: 2.25rem;
+  padding-inline: 1rem;
+  border: 1px solid #8d8074;
+  border-radius: 2.9375rem;
+  background: #faf7f4;
+}
+
+.search input { min-width: 0; width: 100%; outline: none; }
+.search:focus-within { outline: 2px solid #595959; }
+
 main {
   width: min(100% - 4rem, 62.5rem);
   margin: 6.0625rem auto 5rem;
@@ -91,6 +105,8 @@ h2 { font-size: 1.6rem; font-weight: 500; color: var(--heading); word-break: kee
   overflow: hidden;
 }
 
+.empty { margin-block: 1.25rem; }
+
 @media (max-width: 47.5rem) {
   :root { --rule: url("/line-mobile.svg"); }
   header { padding-right: 3.125rem; }
@@ -104,6 +120,7 @@ h2 { font-size: 1.6rem; font-weight: 500; color: var(--heading); word-break: kee
   header { flex-wrap: wrap; padding: 0.875rem 4.165%; gap: 0.625rem; }
   .brand { font-size: 1rem; }
   nav { font-size: 0.8125rem; }
+  .search { width: 100%; }
   h2 { font-size: 1.3125rem; line-height: 1.35; }
   .copy { gap: 0.5rem; }
 }
