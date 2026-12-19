@@ -10,3 +10,15 @@ export const origin = process.env.SITE_URL
 export function absoluteUrl(path: string) {
   return origin ? new URL(path, origin).href : undefined;
 }
+
+export function JsonLd({ data }: { data: Record<string, unknown> }) {
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify({ "@context": "https://schema.org", ...data })
+          .replace(/</g, "\\u003c"),
+      }}
+    />
+  );
+}

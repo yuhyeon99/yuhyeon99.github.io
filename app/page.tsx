@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Blog from "./blog";
-import { absoluteUrl, description, siteName } from "./site";
+import { absoluteUrl, description, JsonLd, siteName } from "./site";
 
 const url = absoluteUrl("/");
 
@@ -17,5 +17,10 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
-  return <Blog />;
+  return (
+    <>
+      {url && <JsonLd data={{ "@type": "WebSite", name: siteName, url, inLanguage: "ko" }} />}
+      <Blog />
+    </>
+  );
 }

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { absoluteUrl, siteName } from "../../site";
+import { absoluteUrl, author, JsonLd, siteName } from "../../site";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import Blog from "../../blog";
@@ -57,6 +57,16 @@ async function PostContent({ params }: PostProps) {
 
   return (
     <article>
+      <JsonLd data={{
+        "@type": "BlogPosting",
+        headline: post.title,
+        description: post.summary,
+        datePublished: post.date,
+        author: { "@type": "Person", name: author, url: "https://github.com/yuhyeon99" },
+        mainEntityOfPage: absoluteUrl(`/posts/${post.slug}`),
+        image: post.image && absoluteUrl(post.image),
+        inLanguage: "ko",
+      }} />
       <h1>{post.title}</h1>
       <time dateTime={post.date}>{post.date}</time>
       <p>{post.summary}</p>
