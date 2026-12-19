@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { absoluteUrl, siteName } from "../../site";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import Blog from "../../blog";
@@ -22,10 +24,36 @@ export default function PostPage({ params }: PostProps) {
   );
 }
 
-async function PostContent({ params }: PostProps) {
+async function getPost(params: PostProps["params"]) {
   const { slug } = await params;
   const post = posts.find((item) => item.slug === slug);
   if (!post) notFound();
+  return post;
+}
+
+export async function generateMetadata({ params }: PostProps): Promise<Metadata> {
+  const post = await getPost(params);
+  const url = absoluteUrl(`/posts/${post.slug}`);
+  const image = post.image && absoluteUrl(post.image);
+  return {
+    title: post.title,
+    description: post.summary,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "article",
+      title: post.title,
+      description: post.summary,
+      siteName,
+      locale: "ko_KR",
+      url,
+      publishedTime: post.date,
+      images: image ? [image] : undefined,
+    },
+  };
+}
+
+async function PostContent({ params }: PostProps) {
+  const post = await getPost(params);
 
   return (
     <article>
