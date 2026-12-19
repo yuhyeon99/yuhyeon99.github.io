@@ -105,7 +105,11 @@ h2 { font-size: 1.6rem; font-weight: 500; color: var(--heading); word-break: kee
   overflow: hidden;
 }
 
-.empty { margin-block: 1.25rem; }
+dialog { margin: auto; width: min(90%, 26.25rem); border-radius: 0.75rem; padding: 1.5rem; }
+dialog::backdrop { background: #0004; }
+dialog form { float: right; font-size: 1.5rem; }
+dialog p, .empty { margin-block: 1.25rem; }
+dialog a { text-decoration: underline; }
 
 @media (max-width: 47.5rem) {
   :root { --rule: url("/line-mobile.svg"); }

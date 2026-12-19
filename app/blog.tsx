@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import { posts } from "./posts";
 
 const github = "https://github.com/yuhyeon99";
 
 export default function Blog({ children }: { children?: React.ReactNode }) {
+  const about = useRef<HTMLDialogElement>(null);
   const [query, setQuery] = useState("");
   const results = posts.filter(({ title, summary }) =>
     (title + " " + summary).toLowerCase().includes(query.trim().toLowerCase())
@@ -21,6 +22,7 @@ export default function Blog({ children }: { children?: React.ReactNode }) {
         <nav aria-label="주 메뉴">
           <a href={github} aria-label="GitHub"><Image src="/github.svg" alt="" width={24} height={24} /></a>
           <Link onClick={() => setQuery("")} href="/" aria-current={children ? undefined : "page"}>HOME</Link>
+          <button onClick={() => about.current?.showModal()}>ABOUT</button>
         </nav>
         <label className="search">
           <Image src="/search.svg" alt="" width={20} height={20} />
@@ -47,6 +49,12 @@ export default function Blog({ children }: { children?: React.ReactNode }) {
           {!results.length && <p className="empty">검색 결과가 없습니다.</p>}
         </main>
       )}
+      <dialog ref={about} aria-label="블로그 소개">
+        <form method="dialog"><button aria-label="닫기">×</button></form>
+        <h2>YUHYEON BLOG</h2>
+        <p>현재 준비 중인 페이지입니다.</p>
+        <a href={github}>GitHub · yuhyeon99</a>
+      </dialog>
     </>
   );
 }
