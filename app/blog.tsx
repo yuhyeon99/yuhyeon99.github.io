@@ -33,11 +33,12 @@ export default function Blog({ children }: { children?: React.ReactNode }) {
       {children && !query.trim() ? children : (
         <main>
           <h1 aria-live="polite"><span className="sr-only">YUHYEON BLOG 게시글 목록 </span>{results.length} {results.length === 1 ? "post" : "posts"}</h1>
-          {results.map((post) => (
+          {results.map((post, index) => (
             <article className="post-preview" key={post.slug}>
               <div className="thumbnail">
                 {post.image && <Image src={post.image} alt="" width={1672} height={941}
-                  sizes="(max-width: 47.5rem) 92vw, 15rem" loading="eager" />}
+                  sizes="(max-width: 47.5rem) 92vw, 15rem" loading={index === 0 ? "eager" : "lazy"}
+                  fetchPriority={index === 0 ? "high" : "auto"} />}
               </div>
               <div className="copy">
                 <time dateTime={post.date}>{post.date}</time>
