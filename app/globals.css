@@ -90,3 +90,20 @@ h2 { font-size: 1.6rem; font-weight: 500; color: var(--heading); word-break: kee
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+
+@media (max-width: 47.5rem) {
+  :root { --rule: url("/line-mobile.svg"); }
+  header { padding-right: 3.125rem; }
+  main { width: 91.67%; margin-top: 2.5rem; }
+  .post-preview { grid-template-columns: 1fr; gap: 1rem; padding-bottom: 1.3125rem; }
+  .copy { padding-inline: 0.1875rem; }
+}
+
+@media (max-width: 38.75rem) {
+  :root { --gap: 1rem; }
+  header { flex-wrap: wrap; padding: 0.875rem 4.165%; gap: 0.625rem; }
+  .brand { font-size: 1rem; }
+  nav { font-size: 0.8125rem; }
+  h2 { font-size: 1.3125rem; line-height: 1.35; }
+  .copy { gap: 0.5rem; }
+}
