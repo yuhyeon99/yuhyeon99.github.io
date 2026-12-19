@@ -34,7 +34,7 @@ export default function Blog({ children }: { children?: React.ReactNode }) {
         <main>
           <h1 aria-live="polite">{results.length} {results.length === 1 ? "post" : "posts"}</h1>
           {results.map((post) => (
-            <article className="post-preview" key={post.slug}>
+            <Link className="post-preview" key={post.slug} href={`/posts/${post.slug}`} onClick={() => setQuery("")}>
               <div className="thumbnail">
                 {post.image && <Image src={post.image} alt="" width={1672} height={941}
                   sizes="(max-width: 47.5rem) 92vw, 15rem" loading="eager" />}
@@ -44,7 +44,7 @@ export default function Blog({ children }: { children?: React.ReactNode }) {
                 <h2>{post.title}</h2>
                 <p>{post.summary}</p>
               </div>
-            </article>
+            </Link>
           ))}
           {!results.length && <p className="empty">검색 결과가 없습니다.</p>}
         </main>
