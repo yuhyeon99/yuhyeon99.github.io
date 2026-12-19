@@ -32,19 +32,23 @@ export default function Blog({ children }: { children?: React.ReactNode }) {
       </header>
       {children && !query.trim() ? children : (
         <main>
-          <h1 aria-live="polite">{results.length} {results.length === 1 ? "post" : "posts"}</h1>
+          <h1 aria-live="polite"><span className="sr-only">YUHYEON BLOG 게시글 목록 </span>{results.length} {results.length === 1 ? "post" : "posts"}</h1>
           {results.map((post) => (
-            <Link className="post-preview" key={post.slug} href={`/posts/${post.slug}`} onClick={() => setQuery("")}>
+            <article className="post-preview" key={post.slug}>
               <div className="thumbnail">
                 {post.image && <Image src={post.image} alt="" width={1672} height={941}
                   sizes="(max-width: 47.5rem) 92vw, 15rem" loading="eager" />}
               </div>
               <div className="copy">
                 <time dateTime={post.date}>{post.date}</time>
-                <h2>{post.title}</h2>
+                <h2>
+                  <Link href={`/posts/${post.slug}`} onClick={() => setQuery("")}>
+                    {post.title}
+                  </Link>
+                </h2>
                 <p>{post.summary}</p>
               </div>
-            </Link>
+            </article>
           ))}
           {!results.length && <p className="empty">검색 결과가 없습니다.</p>}
         </main>

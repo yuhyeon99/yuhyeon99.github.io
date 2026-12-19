@@ -76,11 +76,18 @@ main > h1 {
 }
 
 .post-preview {
+  position: relative;
   background: var(--rule) top left / 100% 1px no-repeat;
   display: grid;
   grid-template-columns: 15rem 1fr;
   gap: var(--gap);
   padding-block: 1.5rem;
+}
+
+.post-preview h2 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
 }
 
 .thumbnail {
